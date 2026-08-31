@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.safestring import mark_safe
 from unfold.admin import ModelAdmin, TabularInline
-from .models import Marca, Producto, ImagenProducto, Resena, Orden, ItemOrden
+from .models import Marca, Producto, ImagenProducto, Resena, Orden, ItemOrden, Talla
 
 
 # Inline para gestión de fotos con tarjetas modernas, vista previa y asignación de color
@@ -32,12 +32,20 @@ class MarcaAdmin(ModelAdmin):
         return "-"
 
 
+# --- NUEVA GESTIÓN DE TALLAS 📏 ---
+@admin.register(Talla)
+class TallaAdmin(ModelAdmin):
+    list_display = ('numero',)
+    search_fields = ('numero',)
+
+
 @admin.register(Producto)
 class ProductoAdmin(ModelAdmin):
-    list_display = ('nombre', 'marca', 'precio_regular', 'precio_oferta')
-    list_filter = ('marca',)
+    list_display = ('nombre', 'marca', 'precio_regular', 'precio_oferta', 'activo')
+    list_filter = ('marca', 'activo')
     search_fields = ('nombre', 'descripcion')
     prepopulated_fields = {'slug': ('nombre',)}
+    filter_horizontal = ('tallas',)  # Habilita el selector cómodo de dos columnas para asignación de tallas
     inlines = [ImagenProductoInline]
 
 

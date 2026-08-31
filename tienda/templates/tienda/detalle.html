@@ -65,12 +65,12 @@
                         {% csrf_token %}
 
                         <!-- Inputs Ocultos -->
-                        <input type="hidden" name="talla" id="talla_input" value="39">
+                        <input type="hidden" name="talla" id="talla_input" value="">
                         {% if producto.imagenes.all %}
                         <input type="hidden" name="imagen_id" id="imagen_id_input" value="{{ imagen_inicial.id }}">
                         {% endif %}
 
-                        <!-- 1. SELECTOR DE TALLA -->
+                        <!-- 1. SELECTOR DE TALLA DINÁMICO -->
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <label class="font-bold text-slate-900 text-xs uppercase tracking-wider">
@@ -82,19 +82,21 @@
                             </div>
 
                             <div class="grid grid-cols-4 sm:grid-cols-4 gap-2 sm:gap-2.5" id="contenedor-tallas">
-                                <button type="button" data-talla="36" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">36</button>
-                                <button type="button" data-talla="37" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">37</button>
-                                <button type="button" data-talla="38" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">38</button>
-                                <button type="button" data-talla="39" class="btn-talla border-2 border-slate-900 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-black text-slate-900 shadow-sm transition-all">39</button>
-                                <button type="button" data-talla="40" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">40</button>
-                                <button type="button" data-talla="41" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">41</button>
-                                <button type="button" data-talla="42" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">42</button>
-                                <button type="button" data-talla="43" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">43</button>
-                                <button type="button" data-talla="44" class="btn-talla border border-slate-200 bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs font-bold text-slate-900 hover:border-slate-900 transition-all">44</button>
+                                {% for talla in producto.tallas.all %}
+                                <button type="button"
+                                        data-talla="{{ talla.numero }}"
+                                        class="btn-talla border {% if forloop.first %}border-2 border-slate-900 font-black shadow-sm{% else %}border-slate-200 font-bold{% endif %} bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs text-slate-900 hover:border-slate-900 transition-all">
+                                    {{ talla.numero }}
+                                </button>
+                                {% empty %}
+                                <div class="col-span-full p-3 bg-amber-50 border border-amber-200 rounded-xl text-center">
+                                    <span class="text-xs font-semibold text-amber-800">Agotado temporalmente en todas las tallas.</span>
+                                </div>
+                                {% endfor %}
                             </div>
                         </div>
 
-                        <!-- 2. SELECTOR DE COLOR (Aplica producto.opciones_color) -->
+                        <!-- 2. SELECTOR DE COLOR -->
                         {% if producto.opciones_color %}
                         <div>
                             <div class="flex items-center justify-between mb-3">
@@ -157,9 +159,14 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // --- SELECCIÓN DE TALLA ---
+        // --- SELECCIÓN DE TALLA DINÁMICA ---
         const botonesTalla = document.querySelectorAll('.btn-talla');
         const inputTalla = document.getElementById('talla_input');
+
+        // Asigna automáticamente la primera talla disponible si existe
+        if (botonesTalla.length > 0) {
+            inputTalla.value = botonesTalla[0].getAttribute('data-talla');
+        }
 
         botonesTalla.forEach(btn => {
             btn.addEventListener('click', function() {
@@ -231,4 +238,3 @@
     }
 </script>
 {% endblock %}
-

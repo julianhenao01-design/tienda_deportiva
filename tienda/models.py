@@ -20,6 +20,19 @@ class Marca(models.Model):
         return self.nombre
 
 
+# NUEVO MODELO PARA GESTIONAR TALLAS DESDE EL ADMINISTRADOR
+class Talla(models.Model):
+    numero = models.CharField(max_length=10, unique=True, verbose_name="Número de Talla")
+
+    class Meta:
+        verbose_name = "Talla"
+        verbose_name_plural = "Tallas"
+        ordering = ['numero']
+
+    def __str__(self):
+        return f"Talla {self.numero}"
+
+
 class Producto(models.Model):
     marca = models.ForeignKey(Marca, on_delete=models.CASCADE, related_name='productos')
     nombre = models.CharField(max_length=200, db_index=True)
@@ -27,6 +40,15 @@ class Producto(models.Model):
     descripcion = models.TextField()
     precio_regular = models.DecimalField(max_digits=12, decimal_places=2)
     precio_oferta = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+
+    # NUEVO CAMPO: Tallas disponibles para este producto específico
+    tallas = models.ManyToManyField(
+        Talla,
+        blank=True,
+        related_name='productos',
+        verbose_name="Tallas Disponibles"
+    )
+
     activo = models.BooleanField(default=True, db_index=True, help_text="Indica si el producto se muestra en la tienda.")
     fecha_creacion = models.DateTimeField(auto_now_add=True, db_index=True)
     fecha_actualizacion = models.DateTimeField(auto_now=True)
