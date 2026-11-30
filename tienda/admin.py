@@ -1,7 +1,11 @@
 from django.contrib import admin
+from django.contrib.auth.models import Group
 from django.utils.safestring import mark_safe
 from unfold.admin import ModelAdmin, TabularInline
 from .models import Marca, Producto, ImagenProducto, Resena, Orden, ItemOrden
+
+# Oculta la sección "Grupos" de Autenticación y autorización
+admin.site.unregister(Group)
 
 
 # Inline para gestión de fotos con tarjetas modernas, vista previa y asignación de color
@@ -85,4 +89,4 @@ class OrdenAdmin(ModelAdmin):
     @admin.action(description="❌ Marcar como RECHAZADO")
     def marcar_rechazado(self, request, queryset):
         actualizados = queryset.update(estado='RECHAZADO')
-        self.message_user(request, f"{actualizados} orden(es) marcada(s) como RECHAZADO.")
+        self.message_user(request, f"{actualizados} orden(es) marcada(s) como RECHAZADO.")quest, f"{actualizados} orden(es) marcada(s) como RECHAZADO.")

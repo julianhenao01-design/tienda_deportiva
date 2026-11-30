@@ -104,8 +104,8 @@ USE_X_FORWARDED_HOST = True
 # CONFIGURACIÓN DEL PANEL DE ADMINISTRACIÓN (DJANGO UNFOLD)
 # ==============================================================================
 UNFOLD = {
-    "SITE_TITLE": "DUAL SHOES | Admin",
-    "SITE_HEADER": "DUAL SHOES",
+    "SITE_TITLE": "PREMIUM TIME | Admin",
+    "SITE_HEADER": "PREMIUM TIME",
     "SITE_SUBHEADER": "Panel de Gestión de Inventario y Pedidos",
     "SHOW_HISTORY": True,
     "SHOW_LANGUAGES": False,
