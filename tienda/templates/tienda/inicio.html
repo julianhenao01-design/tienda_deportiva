@@ -1,6 +1,6 @@
 {% extends 'tienda/base.html' %}
 
-{% block title %}Inicio - DUAL SHOES{% endblock %}
+{% block title %}Inicio - PREMIUM TIME{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto py-8">
@@ -8,13 +8,13 @@
     <!-- Encabezado Estilizado -->
     <div class="text-center mb-12">
         <span class="inline-block py-1 px-3.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-bold tracking-[0.2em] uppercase mb-3">
-            INCREÍBLES OFERTAS
+            COLECCIÓN EXCLUSIVA
         </span>
         <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight uppercase">
-            ELIJE TU MARCA FAVORITA
+            ELIGE TU MARCA FAVORITA
         </h1>
         <p class="text-slate-500 text-sm md:text-base mt-2 max-w-lg mx-auto font-medium">
-            Explora nuestro catálogo exclusivo.
+            Explora nuestra selección de relojes diseñados para destacar.
         </p>
     </div>
 
@@ -24,21 +24,18 @@
         <a href="{% url 'tienda:catalogo_marca' marca.slug %}"
            class="group relative bg-white border border-slate-200/80 rounded-2xl p-6 flex flex-col items-center justify-between min-h-[160px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 hover:border-slate-300">
 
-            <!-- Contenedor con dimensiones estrictas para lograr simetría exacta -->
             <div class="w-full h-16 flex items-center justify-center p-1">
                 {% if marca.logo %}
                 <img src="{{ marca.logo.url }}"
                      alt="{{ marca.nombre }}"
                      class="max-w-full max-h-full object-contain group-hover:scale-105 transition-all duration-300">
                 {% else %}
-                <!-- Nombre alternativo si la marca no tiene imagen en Django Admin -->
                 <span class="text-xl font-black text-slate-800 group-hover:text-slate-900 transition-colors uppercase tracking-wider">
                     {{ marca.nombre }}
                 </span>
                 {% endif %}
             </div>
 
-            <!-- Etiqueta inferior de la Marca -->
             <span class="mt-4 text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-900 transition-colors">
                 {{ marca.nombre }}
             </span>

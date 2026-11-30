@@ -1,12 +1,11 @@
 {% extends 'tienda/base.html' %}
 
-{% block title %}Iniciar Sesión - DUAL SHOES{% endblock %}
+{% block title %}Iniciar Sesión - PREMIUM TIME{% endblock %}
 
 {% block content %}
 <div class="max-w-md mx-auto py-12 px-4">
     <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm">
 
-        <!-- Encabezado -->
         <div class="text-center mb-8">
             <span class="inline-block py-1 px-3.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-bold tracking-[0.2em] uppercase mb-3">
                 Acceso a Cuenta
@@ -19,14 +18,12 @@
             </p>
         </div>
 
-        <!-- Alerta de Errores -->
         {% if form.errors %}
         <div class="bg-red-50 border border-red-200 text-red-700 text-xs font-semibold p-4 rounded-2xl mb-6 flex items-center gap-2">
             <span>⚠️</span> Usuario o contraseña incorrectos. Por favor verifica tus datos.
         </div>
         {% endif %}
 
-        <!-- Formulario de Login -->
         <form method="post" class="space-y-5">
             {% csrf_token %}
 
@@ -58,7 +55,6 @@
             </button>
         </form>
 
-        <!-- Pie del Formulario -->
         <div class="mt-8 border-t border-slate-100 pt-6 text-center">
             <p class="text-xs text-slate-500 font-medium">
                 ¿Aún no te decides?

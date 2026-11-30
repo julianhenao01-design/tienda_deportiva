@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}DUAL SHOES | Tienda de Vanguardia{% endblock %}</title>
+    <title>{% block title %}PREMIUM TIME | Alta Relojería y Estilo{% endblock %}</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fuente moderna de alta definición (Plus Jakarta Sans) -->
@@ -30,10 +30,10 @@
 <header class="sticky top-0 z-50 glass-panel-light shadow-sm">
     <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
-        <!-- LOGO DUAL SHOES -->
+        <!-- LOGO PREMIUM TIME -->
         <a href="{% url 'tienda:inicio' %}" class="flex items-center gap-2 group">
             <span class="text-2xl md:text-3xl font-black tracking-tight text-slate-900 group-hover:text-slate-700 transition-colors uppercase">
-                DUAL <span class="text-slate-500 font-extrabold">SHOES</span>
+                PREMIUM <span class="text-slate-500 font-extrabold">TIME</span>
             </span>
         </a>
 
@@ -47,7 +47,7 @@
             </a>
         </div>
 
-        <!-- Botones de Acción (Carrito y Perfil / Login estilo Nike) -->
+        <!-- Botones de Acción (Carrito y Perfil / Login) -->
         <div class="flex items-center space-x-3">
             <!-- Carrito Estilo Claro -->
             <a href="{% url 'tienda:detalle_carrito' %}" class="px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition-all duration-200 flex items-center gap-2 shadow-sm">
@@ -59,9 +59,8 @@
                 {% endif %}
             </a>
 
-            <!-- MÓDULO AUTENTICACIÓN Y PERFIL ESTILO NIKE -->
+            <!-- MÓDULO AUTENTICACIÓN Y PERFIL -->
             {% if user.is_authenticated %}
-            <!-- Menú de Usuario Logueado (Dropdown en Hover) -->
             <div class="relative group">
                 <button type="button" class="flex items-center gap-2 bg-white border border-slate-200 hover:border-slate-300 text-slate-900 py-2 px-4 rounded-full shadow-sm transition-all text-xs font-bold uppercase tracking-wider">
                     <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -81,12 +80,10 @@
                             <p class="text-xs font-bold text-slate-900 truncate">{{ user.email|default:user.username }}</p>
                         </div>
 
-                        <!-- Opciones de Cliente -->
                         <a href="#" class="block px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors flex items-center gap-2">
                             <span>📦</span> Mis Pedidos
                         </a>
 
-                        <!-- ACCESO ADMIN: Visible ÚNICAMENTE para Administradores / Staff -->
                         {% if user.is_staff or user.is_superuser %}
                         <div class="border-t border-slate-100 my-1"></div>
                         <a href="/admin/" class="block px-4 py-2.5 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition-colors flex items-center justify-between">
@@ -99,7 +96,6 @@
 
                         <div class="border-t border-slate-100 my-1"></div>
 
-                        <!-- Cerrar Sesión (Con namespace 'tienda:') -->
                         <form action="{% url 'tienda:logout' %}" method="post" class="m-0">
                             {% csrf_token %}
                             <button type="submit" class="w-full text-left px-4 py-2.5 text-xs font-bold text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2">
@@ -110,7 +106,6 @@
                 </div>
             </div>
             {% else %}
-            <!-- Botón para Usuarios No Logueados (Con namespace 'tienda:') -->
             <a href="{% url 'tienda:login' %}" class="px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-md shadow-slate-900/10 hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
@@ -129,7 +124,7 @@
 
 <!-- Pie de página -->
 <footer class="bg-white border-t border-slate-200 py-8 text-center text-sm text-slate-500 mt-16 z-10 relative">
-    <p>&copy; 2026 <strong class="text-slate-900">DUALSHOES</strong>. La evolución del estilo.</p>
+    <p>© 2026 <strong class="text-slate-900">PREMIUM TIME</strong>. Precisión y distinción en cada segundo.</p>
 </footer>
 
 </body>

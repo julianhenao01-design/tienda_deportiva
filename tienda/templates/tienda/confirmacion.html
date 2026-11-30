@@ -1,11 +1,10 @@
 {% extends 'tienda/base.html' %}
 {% load humanize %}
 
-{% block title %}Pedido Confirmado - DUAL SHOES{% endblock %}
+{% block title %}Pedido Confirmado - PREMIUM TIME{% endblock %}
 
 {% block content %}
 <div class="max-w-3xl mx-auto py-12 px-4 text-center">
-    <!-- Ícono de Éxito -->
     <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl font-bold shadow-sm">
         ✓
     </div>
@@ -17,7 +16,6 @@
         Tu pedido <strong class="text-slate-900">#{{ orden.id }}</strong> ha sido guardado correctamente.
     </p>
 
-    <!-- Resumen del Pedido -->
     <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 text-left shadow-sm mb-8 space-y-6">
         <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
             <div>
@@ -43,7 +41,7 @@
                 {% for item in orden.items.all %}
                 <div class="flex justify-between items-center text-sm py-1 border-b border-slate-50">
                     <span class="text-slate-700 font-medium">
-                        {{ item.cantidad }}x {{ item.producto.nombre }} <span class="text-xs text-slate-400">(Talla {{ item.talla }})</span>
+                        {{ item.cantidad }}x {{ item.producto.nombre }} <span class="text-xs text-slate-400">(Medida {{ item.talla }})</span>
                     </span>
                     <span class="font-bold text-slate-900">$ {{ item.subtotal|floatformat:0|intcomma }}</span>
                 </div>
@@ -52,7 +50,6 @@
         </div>
     </div>
 
-    <!-- Botón de WhatsApp -->
     <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 sm:p-8 mb-8">
         <h2 class="text-lg font-bold text-emerald-950 uppercase tracking-wider mb-2">
             Paso Final: Completa tu Compra
