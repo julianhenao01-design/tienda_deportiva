@@ -55,7 +55,6 @@ def detalle_carrito(request):
 def agregar_al_carrito(request, producto_id):
     cart = Cart(request)
     producto = get_object_or_404(Producto, id=producto_id)
-    talla = request.POST.get('talla', '39')
     imagen_id = request.POST.get('imagen_id', None)
 
     try:
@@ -65,7 +64,7 @@ def agregar_al_carrito(request, producto_id):
 
     cart.add(
         producto_id=producto.id,
-        talla=talla,
+        talla='Única',
         imagen_id=imagen_id,
         cantidad=cantidad
     )
@@ -140,7 +139,7 @@ def checkout(request):
                     item_orden = ItemOrden.objects.create(
                         orden=orden,
                         producto=item['producto'],
-                        talla=item['talla'],
+                        talla=item.get('talla', 'Única'),
                         imagen_seleccionada=imagen_obj,
                         precio_unitario=item['precio'],
                         cantidad=item['cantidad']
@@ -156,7 +155,7 @@ def checkout(request):
                     texto_foto = f"\n   🖼️ Ver Foto: {url_imagen}" if url_imagen else ""
 
                     lineas_productos.append(
-                        f"• {item_orden.cantidad}x {item_orden.producto.nombre} (Talla: {item_orden.talla}){texto_foto}"
+                        f"• {item_orden.cantidad}x {item_orden.producto.nombre}{texto_foto}"
                     )
 
                 # 3. Vaciar carrito de la sesión
@@ -166,13 +165,13 @@ def checkout(request):
                 texto_productos = "\n\n".join(lineas_productos)
 
                 mensaje_wa = (
-                    f"👋 *¡Hola DUAL SHOES! Acabo de realizar un pedido en la tienda web.*\n\n"
+                    f"👋 *¡Hola PREMIUM TIME! Acabo de realizar un pedido en la tienda web.*\n\n"
                     f"📌 *NÚMERO DE PEDIDO:* #{orden.id}\n"
                     f"👤 *Cliente:* {orden.nombre_completo}\n"
                     f"📱 *Teléfono:* {orden.telefono}\n"
                     f"📍 *Ciudad:* {orden.ciudad}\n"
                     f"🏠 *Dirección:* {orden.direccion}\n\n"
-                    f"👟 *PRODUCTOS SOLICITADOS:*\n{texto_productos}\n\n"
+                    f"⌚ *RELOJES SOLICITADOS:*\n{texto_productos}\n\n"
                     f"💰 *TOTAL A PAGAR:* $ {orden.total:,.0f} COP\n\n"
                     f"Quedo atento a las instrucciones para el pago y el envío de la guía. ¡Muchas gracias!"
                 )

@@ -97,10 +97,11 @@
                         </div>
                         <div class="flex-1 min-w-0">
                             <h3 class="text-xs font-bold text-slate-900 uppercase truncate leading-tight">{{ item.producto.nombre }}</h3>
+                            {% if item.color %}
                             <p class="text-[11px] text-slate-500 mt-1">
-                                Medida: <strong class="text-slate-800">{{ item.talla }}</strong>
-                                {% if item.color %} | <strong class="text-slate-800">{{ item.color }}</strong>{% endif %}
+                                Acabado: <strong class="text-slate-800">{{ item.color }}</strong>
                             </p>
+                            {% endif %}
                             <p class="text-[11px] text-slate-400">Cant: {{ item.cantidad }}</p>
                         </div>
                         <div class="text-xs font-black text-slate-900 flex-shrink-0">

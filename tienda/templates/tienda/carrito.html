@@ -34,17 +34,13 @@
                 <div class="flex-grow text-center md:text-left">
                     <h3 class="text-xl font-bold text-slate-900 tracking-tight uppercase">{{ item.producto.nombre }}</h3>
 
+                    {% if item.color %}
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-2">
-                        <span class="text-slate-600 text-xs font-semibold bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
-                            Medida: <strong class="text-slate-900">{{ item.talla }}</strong>
-                        </span>
-
-                        {% if item.color %}
                         <span class="text-slate-600 text-xs font-semibold bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
                             Acabado: <strong class="text-slate-900">{{ item.color }}</strong>
                         </span>
-                        {% endif %}
                     </div>
+                    {% endif %}
 
                     <p class="text-slate-500 text-xs mt-2.5 font-medium">
                         Cantidad: <span class="font-bold text-slate-800">{{ item.cantidad }}</span>

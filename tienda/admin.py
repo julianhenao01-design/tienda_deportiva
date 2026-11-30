@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.safestring import mark_safe
 from unfold.admin import ModelAdmin, TabularInline
-from .models import Marca, Producto, ImagenProducto, Resena, Orden, ItemOrden, Talla
+from .models import Marca, Producto, ImagenProducto, Resena, Orden, ItemOrden
 
 
 # Inline para gestión de fotos con tarjetas modernas, vista previa y asignación de color
@@ -32,20 +32,13 @@ class MarcaAdmin(ModelAdmin):
         return "-"
 
 
-# --- NUEVA GESTIÓN DE TALLAS 📏 ---
-@admin.register(Talla)
-class TallaAdmin(ModelAdmin):
-    list_display = ('numero',)
-    search_fields = ('numero',)
-
-
 @admin.register(Producto)
 class ProductoAdmin(ModelAdmin):
     list_display = ('nombre', 'marca', 'precio_regular', 'precio_oferta', 'activo')
     list_filter = ('marca', 'activo')
     search_fields = ('nombre', 'descripcion')
     prepopulated_fields = {'slug': ('nombre',)}
-    filter_horizontal = ('tallas',)  # Habilita el selector cómodo de dos columnas para asignación de tallas
+    exclude = ('tallas',)  # Oculta el campo de tallas en el formulario de productos
     inlines = [ImagenProductoInline]
 
 
@@ -58,7 +51,8 @@ class ResenaAdmin(ModelAdmin):
 class ItemOrdenInline(TabularInline):
     model = ItemOrden
     extra = 0
-    readonly_fields = ('producto', 'talla', 'imagen_seleccionada', 'precio_unitario', 'cantidad')
+    fields = ('producto', 'imagen_seleccionada', 'precio_unitario', 'cantidad')
+    readonly_fields = ('producto', 'imagen_seleccionada', 'precio_unitario', 'cantidad')
     can_delete = False
 
 
@@ -67,7 +61,7 @@ class ItemOrdenInline(TabularInline):
 @admin.register(Orden)
 class OrdenAdmin(ModelAdmin):
     list_display = ('id', 'nombre_completo', 'telefono', 'ciudad', 'total', 'estado', 'fecha_creacion')
-    list_editable = ('estado',)  # Permite cambiar el estado directo en la tabla con un clic
+    list_editable = ('estado',)
     list_filter = ('estado', 'fecha_creacion')
     search_fields = ('nombre_completo', 'email', 'telefono', 'id')
     inlines = [ItemOrdenInline]

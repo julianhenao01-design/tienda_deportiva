@@ -41,7 +41,7 @@
                 {% endif %}
             </div>
 
-            <!-- COLUMNA DERECHA: INFORMACIÓN, MEDIDA Y SELECCIÓN DE COLOR -->
+            <!-- COLUMNA DERECHA: INFORMACIÓN Y SELECCIÓN DE ACABADO -->
             <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
                 <div>
                     <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 sm:mb-3 uppercase">
@@ -60,38 +60,11 @@
                     <form action="{% url 'tienda:agregar_al_carrito' producto.id %}" method="POST" id="form-carrito" class="space-y-5 sm:space-y-6">
                         {% csrf_token %}
 
-                        <input type="hidden" name="talla" id="talla_input" value="">
                         {% if producto.imagenes.all %}
                         <input type="hidden" name="imagen_id" id="imagen_id_input" value="{{ imagen_inicial.id }}">
                         {% endif %}
 
-                        <!-- 1. SELECTOR DE MEDIDA / CAJA -->
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <label class="font-bold text-slate-900 text-xs uppercase tracking-wider">
-                                    Selecciona la Medida
-                                </label>
-                                <span class="text-[10px] sm:text-xs font-semibold text-slate-500">
-                                    Diámetro de caja
-                                </span>
-                            </div>
-
-                            <div class="grid grid-cols-4 sm:grid-cols-4 gap-2 sm:gap-2.5" id="contenedor-tallas">
-                                {% for talla in producto.tallas.all %}
-                                <button type="button"
-                                        data-talla="{{ talla.numero }}"
-                                        class="btn-talla border {% if forloop.first %}border-2 border-slate-900 font-black shadow-sm{% else %}border-slate-200 font-bold{% endif %} bg-white rounded-xl py-2 sm:py-3 text-[10px] sm:text-xs text-slate-900 hover:border-slate-900 transition-all">
-                                    {{ talla.numero }}
-                                </button>
-                                {% empty %}
-                                <div class="col-span-full p-3 bg-amber-50 border border-amber-200 rounded-xl text-center">
-                                    <span class="text-xs font-semibold text-amber-800">Agotado temporalmente en todas las medidas.</span>
-                                </div>
-                                {% endfor %}
-                            </div>
-                        </div>
-
-                        <!-- 2. SELECTOR DE COLOR / ACABADO -->
+                        <!-- SELECTOR DE COLOR / ACABADO -->
                         {% if producto.opciones_color %}
                         <div>
                             <div class="flex items-center justify-between mb-3">
@@ -117,7 +90,7 @@
                         </div>
                         {% endif %}
 
-                        <!-- 3. SELECTOR DE CANTIDAD -->
+                        <!-- SELECTOR DE CANTIDAD -->
                         <div>
                             <label class="font-bold text-slate-900 text-xs uppercase tracking-wider block mb-3">
                                 Cantidad
@@ -154,27 +127,6 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const botonesTalla = document.querySelectorAll('.btn-talla');
-        const inputTalla = document.getElementById('talla_input');
-
-        if (botonesTalla.length > 0) {
-            inputTalla.value = botonesTalla[0].getAttribute('data-talla');
-        }
-
-        botonesTalla.forEach(btn => {
-            btn.addEventListener('click', function() {
-                botonesTalla.forEach(b => {
-                    b.classList.remove('border-2', 'border-slate-900', 'font-black', 'shadow-sm');
-                    b.classList.add('border', 'border-slate-200', 'font-bold');
-                });
-
-                this.classList.remove('border', 'border-slate-200', 'font-bold');
-                this.classList.add('border-2', 'border-slate-900', 'font-black', 'shadow-sm');
-
-                inputTalla.value = this.getAttribute('data-talla');
-            });
-        });
-
         const btnDisminuir = document.getElementById('btn-disminuir');
         const btnAumentar = document.getElementById('btn-aumentar');
         const cantidadInput = document.getElementById('cantidad_input');
